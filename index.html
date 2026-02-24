@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNO! 🎴 เกมการ์ด</title>
+  <meta name="description" content="เล่นเกม UNO ออนไลน์กับ AI">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- หน้าเริ่มเกม -->
+  <div id="start-screen">
+
+    <!-- #10 Gradient Wave Background -->
+    <div class="wave-bg">
+      <svg class="wave wave-1" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,224 C240,100,480,280,720,200 C960,120,1200,280,1440,180 L1440,320 L0,320Z"></path>
+      </svg>
+      <svg class="wave wave-2" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,180 C320,280,640,100,960,220 C1120,280,1280,160,1440,240 L1440,320 L0,320Z"></path>
+      </svg>
+      <svg class="wave wave-3" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,260 C200,180,400,300,600,240 C800,180,1000,300,1440,200 L1440,320 L0,320Z"></path>
+      </svg>
+    </div>
+
+    <!-- #2 Card Rain Container -->
+    <div id="card-rain" class="card-rain-container"></div>
+
+    <!-- #1 Animated Background Particles -->
+    <div id="bg-particles" class="bg-particles-container"></div>
+
+    <div class="start-content">
+      <div class="uno-logo" id="uno-logo-interactive">
+        <div class="logo-card">
+          <div class="logo-oval"></div>
+          <span class="logo-text">UNO!</span>
+          <div class="logo-shine"></div>
+        </div>
+        <!-- Floating decorative cards -->
+        <div class="logo-float-cards">
+          <div class="float-card fc-1"></div>
+          <div class="float-card fc-2"></div>
+          <div class="float-card fc-3"></div>
+          <div class="float-card fc-4"></div>
+        </div>
+        <!-- Sparkle particles -->
+        <div class="logo-particles">
+          <span class="particle p1">✦</span>
+          <span class="particle p2">✧</span>
+          <span class="particle p3">✦</span>
+          <span class="particle p4">✧</span>
+          <span class="particle p5">✦</span>
+          <span class="particle p6">✧</span>
+        </div>
+        <!-- #9 Interactive Logo Confetti Burst -->
+        <div id="logo-confetti" class="logo-confetti-container"></div>
+      </div>
+
+      <!-- #4 Rank Badge -->
+      <div id="rank-badge" class="rank-badge">
+        <span class="rank-icon">🥉</span>
+        <span class="rank-name">Beginner</span>
+      </div>
+
+      <!-- Player Profile -->
+      <div id="profile-preview">
+        <span id="profile-avatar-preview">😎</span>
+        <span id="profile-name-preview">คุณ</span>
+        <button id="edit-profile-btn" class="btn-icon" title="แก้ไขโปรไฟล์">✏️</button>
+      </div>
+
+      <!-- Stats Preview + #7 Animated Counter -->
+      <div id="stats-preview">
+        <div class="stat-item"><span class="stat-val animated-count" id="stat-wins" data-target="0">0</span><span
+            class="stat-label">ชนะ</span></div>
+        <div class="stat-item"><span class="stat-val animated-count" id="stat-losses" data-target="0">0</span><span
+            class="stat-label">แพ้</span></div>
+        <div class="stat-item"><span class="stat-val animated-count" id="stat-high" data-target="0">0</span><span
+            class="stat-label">คะแนนสูงสุด</span>
+        </div>
+      </div>
+
+      <!-- #8 AI Character Previews -->
+      <div id="ai-preview" class="ai-preview">
+        <div class="ai-char" data-personality="aggressive">
+          <span class="ai-char-avatar">🔥</span>
+          <span class="ai-char-name">บอท 1</span>
+          <span class="ai-char-trait">ดุดัน</span>
+        </div>
+        <div class="ai-char" data-personality="strategic">
+          <span class="ai-char-avatar">🧠</span>
+          <span class="ai-char-name">บอท 2</span>
+          <span class="ai-char-trait">มีกลยุทธ์</span>
+        </div>
+        <div class="ai-char" data-personality="trickster">
+          <span class="ai-char-avatar">🃏</span>
+          <span class="ai-char-name">บอท 3</span>
+          <span class="ai-char-trait">ขี้โกง</span>
+        </div>
+      </div>
+
+      <!-- #3 Difficulty Selector -->
+      <div id="difficulty-selector" class="difficulty-selector">
+        <button class="diff-btn active" data-diff="easy" title="ง่าย">
+          <span class="diff-icon">😊</span>
+          <span class="diff-label">ง่าย</span>
+        </button>
+        <button class="diff-btn" data-diff="normal" title="ปกติ">
+          <span class="diff-icon">😐</span>
+          <span class="diff-label">ปกติ</span>
+        </button>
+        <button class="diff-btn" data-diff="hard" title="ยาก">
+          <span class="diff-icon">😈</span>
+          <span class="diff-label">ยาก</span>
+        </button>
+      </div>
+
+      <button id="start-btn" class="btn-primary">
+        <span>🎮</span> เริ่มเกม
+      </button>
+
+      <!-- #5 Fun Facts Ticker -->
+      <div id="fun-facts" class="fun-facts-ticker">
+        <span class="fact-icon">💡</span>
+        <span id="fact-text" class="fact-text">รู้หรือไม่? UNO แปลว่า "หนึ่ง" ในภาษาอิตาลี</span>
+      </div>
+
+      <!-- Bottom controls -->
+      <div class="start-bottom-controls">
+        <!-- #6 Preview Music Button -->
+        <button id="preview-music-btn" class="btn-icon btn-music" title="เพลง">🎵</button>
+        <!-- Settings Button -->
+        <button id="settings-btn" class="btn-icon btn-settings" title="ตั้งค่า">⚙️</button>
+      </div>
+    </div>
+    <div class="start-cards-bg"></div>
+  </div>
+
+  <!-- เกม -->
+  <div id="game-container" class="hidden">
+
+    <!-- Settings gear (in-game) -->
+    <button id="ingame-settings-btn" class="btn-icon btn-ingame-settings" title="ตั้งค่า">⚙️</button>
+
+    <!-- บอท 2 (บน) -->
+    <div id="player-top" class="player-area top">
+      <div class="player-info">
+        <span class="player-avatar">🤖</span>
+        <span class="player-name">บอท 2</span>
+        <span class="card-count-badge">7</span>
+      </div>
+      <div class="player-hand"></div>
+    </div>
+
+    <!-- บอท 1 (ซ้าย) -->
+    <div id="player-left" class="player-area left">
+      <div class="player-info">
+        <span class="player-avatar">🤖</span>
+        <span class="player-name">บอท 1</span>
+        <span class="card-count-badge">7</span>
+      </div>
+      <div class="player-hand"></div>
+    </div>
+
+    <!-- บอท 3 (ขวา) -->
+    <div id="player-right" class="player-area right">
+      <div class="player-info">
+        <span class="player-avatar">🤖</span>
+        <span class="player-name">บอท 3</span>
+        <span class="card-count-badge">7</span>
+      </div>
+      <div class="player-hand"></div>
+    </div>
+
+    <!-- พื้นที่กลาง -->
+    <div id="center-area">
+      <div id="draw-pile" title="คลิกเพื่อจั่วไพ่">
+        <span class="deck-count"></span>
+      </div>
+      <div id="discard-pile"></div>
+      <div id="direction-indicator" title="ทิศทางการเล่น">
+        <span class="dir-arrow">↻</span>
+      </div>
+      <div id="current-color" class="red"></div>
+      <div id="stack-indicator"></div>
+      <div id="turn-timer" class="hidden">
+        <svg class="timer-ring" viewBox="0 0 44 44">
+          <circle class="timer-bg" cx="22" cy="22" r="20" />
+          <circle class="timer-progress" cx="22" cy="22" r="20" />
+        </svg>
+        <span class="timer-text">15</span>
+      </div>
+    </div>
+
+    <!-- ผู้เล่น (ล่าง) -->
+    <div id="player-bottom" class="player-area bottom">
+      <div class="player-controls">
+        <button id="draw-btn" class="btn-game" title="จั่วไพ่">
+          🃏 จั่วไพ่
+        </button>
+        <button id="uno-btn" class="btn-game btn-uno" title="ตะโกน UNO!">
+          UNO!
+        </button>
+        <button id="pass-btn" class="btn-game btn-pass hidden" title="ข้ามตา">
+          ⏭️ ข้าม
+        </button>
+        <button id="sort-btn" class="btn-game btn-sort" title="จัดเรียงไพ่">
+          🔀 จัดไพ่
+        </button>
+      </div>
+      <div class="player-hand"></div>
+      <div class="player-info">
+        <span class="player-avatar">😎</span>
+        <span class="player-name">คุณ</span>
+        <span class="card-count-badge">7</span>
+      </div>
+    </div>
+
+    <!-- ข้อความแจ้งเตือน -->
+    <div id="game-message" class="hidden">
+      <span id="message-text"></span>
+    </div>
+
+  </div>
+
+  <!-- Action Card Overlay -->
+  <div id="action-overlay" class="hidden">
+    <div class="action-bg"></div>
+    <div class="action-content">
+      <div class="action-icon"></div>
+      <div class="action-label"></div>
+    </div>
+  </div>
+
+  <!-- เลือกสี -->
+  <div id="color-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2>🌈 เลือกสี</h2>
+      <div class="color-options">
+        <button class="color-btn color-red" data-color="red" title="แดง"></button>
+        <button class="color-btn color-blue" data-color="blue" title="น้ำเงิน"></button>
+        <button class="color-btn color-green" data-color="green" title="เขียว"></button>
+        <button class="color-btn color-yellow" data-color="yellow" title="เหลือง"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Challenge Wild +4 Modal -->
+  <div id="challenge-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content challenge-content">
+      <h2>⚡ Wild +4!</h2>
+      <p id="challenge-text">คุณถูกเล่น Wild +4! ต้องการท้าประท้วงหรือไม่?</p>
+      <div class="challenge-buttons">
+        <button id="challenge-yes" class="btn-challenge btn-challenge-yes">🔥 ท้า!</button>
+        <button id="challenge-no" class="btn-challenge btn-challenge-no">😤 ยอมจั่ว</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- #16 Victory confetti overlay -->
+  <div id="victory-overlay" class="victory-overlay hidden"></div>
+
+  <!-- จบเกม (with score) -->
+  <div id="game-over" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content game-over-content">
+      <div id="winner-icon"></div>
+      <h2 id="winner-text"></h2>
+      <p id="winner-subtitle"></p>
+
+      <!-- Game Over Stats -->
+      <div id="game-over-stats" class="game-over-stats"></div>
+
+      <!-- Score Table -->
+      <div id="score-table" class="score-table"></div>
+
+      <button id="restart-btn" class="btn-primary">
+        <span>🔄</span> เล่นอีกครั้ง
+      </button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content settings-content">
+      <h2>⚙️ ตั้งค่า</h2>
+
+      <div class="setting-row">
+        <span>🔊 เสียงเอฟเฟกต์</span>
+        <label class="switch">
+          <input type="checkbox" id="sfx-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span>🔈 ดังเสียงเอฟเฟกต์</span>
+        <input type="range" id="sfx-volume" min="0" max="100" value="80" class="range-slider">
+      </div>
+
+      <div class="setting-row">
+        <span>🎵 เพลงประกอบ</span>
+        <label class="switch">
+          <input type="checkbox" id="music-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span>🎶 ดังเพลง</span>
+        <input type="range" id="music-volume" min="0" max="100" value="30" class="range-slider">
+      </div>
+
+      <div class="setting-row">
+        <span>🎨 ธีม</span>
+        <select id="theme-select" class="theme-select">
+          <option value="dark">🌙 Dark</option>
+          <option value="light">☀️ Light</option>
+          <option value="neon">💜 Neon</option>
+          <option value="ocean">🌊 Ocean</option>
+          <option value="classic">🟢 Classic</option>
+        </select>
+      </div>
+
+      <button id="settings-close" class="btn-primary btn-sm">✓ ปิด</button>
+    </div>
+  </div>
+
+  <!-- Profile Edit Modal -->
+  <div id="profile-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content profile-content">
+      <h2>👤 โปรไฟล์</h2>
+
+      <div class="profile-avatar-picker">
+        <span class="avatar-option" data-avatar="😎">😎</span>
+        <span class="avatar-option" data-avatar="🦊">🦊</span>
+        <span class="avatar-option" data-avatar="🐱">🐱</span>
+        <span class="avatar-option" data-avatar="🦁">🦁</span>
+        <span class="avatar-option" data-avatar="🐸">🐸</span>
+        <span class="avatar-option" data-avatar="🐼">🐼</span>
+        <span class="avatar-option" data-avatar="👻">👻</span>
+        <span class="avatar-option" data-avatar="🤠">🤠</span>
+        <span class="avatar-option" data-avatar="🥷">🥷</span>
+        <span class="avatar-option" data-avatar="🧙">🧙</span>
+        <span class="avatar-option" data-avatar="👸">👸</span>
+        <span class="avatar-option" data-avatar="🤴">🤴</span>
+      </div>
+
+      <input type="text" id="profile-name-input" class="profile-input" placeholder="ชื่อผู้เล่น" maxlength="12"
+        value="คุณ">
+
+      <button id="profile-save" class="btn-primary btn-sm">💾 บันทึก</button>
+    </div>
+  </div>
+
+  <!-- Chat Bubble Container -->
+  <div id="chat-bubble" class="chat-bubble hidden">
+    <span class="chat-text"></span>
+  </div>
+
+  <!-- Achievement Toast -->
+  <div id="achievement-toast" class="achievement-toast hidden">
+    <span class="ach-icon"></span>
+    <div class="ach-info">
+      <span class="ach-name"></span>
+      <span class="ach-desc"></span>
+    </div>
+  </div>
+
+  <!-- Particle Container -->
+  <div id="particle-container"></div>
+
+  <script src="js/game.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/start-screen.js"></script>
+  <script src="js/visual-polish.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
